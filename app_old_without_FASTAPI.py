@@ -1,7 +1,6 @@
 from database.sqlite_repository import SQLiteURLRepository
 from src.services.url_resolver import URLResolverService
 from src.services.urlshortner_service import URLShortenerService
-from fastapi import FastAPI
 
 
 def main():

@@ -2,7 +2,6 @@
 from dataclasses import asdict
 from pathlib import Path
 import json
-import sqlite3
 from database.repo import URLRepository
 
 class SQLiteURLRepository(URLRepository):

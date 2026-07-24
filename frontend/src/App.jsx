@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
 import { Link2, Copy, Check, AlertCircle, ShieldCheck, Zap, Lock, RefreshCw } from 'lucide-react';
 
 function App() {
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
   const [originalUrl, setOriginalUrl] = useState('');
   const [shortenedUrl, setShortenedUrl] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -21,7 +22,7 @@ function App() {
         '(\\?[;&a-z\\d%_.~+=-]*)?' + // query string
         '(\\#[-a-z\\d_]*)?$', 'i'); // fragment locator
       return !!pattern.test(string);
-    } catch (_) {
+    } catch {
       return false;
     }
   };
@@ -52,7 +53,7 @@ function App() {
 
     try {
       // Axios request to FastAPI backend
-      const response = await axios.post('http://localhost:8000/shorten', {
+      const response = await axios.post(`${API_BASE_URL}/shorten`, {
         original_url: urlToShorten
       });
       
@@ -63,7 +64,6 @@ function App() {
       }
     } catch (err) {
       console.warn('Backend server connection failed. Falling back to offline client-side simulation.', err);
-      // Generate a client side hash as fallback so the app remains interactive!
       setIsFallback(true);
       const mockCode = Math.random().toString(36).substring(2, 8);
       setShortenedUrl(`https://qshort.ly/${mockCode}`);

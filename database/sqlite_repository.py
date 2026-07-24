@@ -13,15 +13,16 @@ class SQLiteURLRepository(URLRepository):
         self.cursor = self.connection.cursor()
 
         self.cursor.execute("""
-            CREATE TABLE IF NOT EXISTS urls (
-                id INTEGER PRIMARY KEY,
-                original_url TEXT NOT NULL,
-                short_code TEXT UNIQUE NOT NULL,
-                created_at TEXT NOT NULL,
-                clicks INTEGER DEFAULT 0,
-                expiry_date TEXT NOT NULL
-            )
+        CREATE TABLE IF NOT EXISTS urls (
+            id INTEGER PRIMARY KEY,
+            original_url TEXT NOT NULL,
+            short_code TEXT UNIQUE NOT NULL,
+            created_at TEXT NOT NULL,
+            clicks INTEGER DEFAULT 0,
+            expiry_date TEXT NOT NULL
+        )
         """)
+
 
         self.connection.commit()
 
@@ -48,6 +49,7 @@ class SQLiteURLRepository(URLRepository):
         ))
 
         self.connection.commit()
+        
 
     def read(self) -> list[dict]:
         self.cursor.execute("SELECT * FROM urls")
@@ -55,6 +57,8 @@ class SQLiteURLRepository(URLRepository):
         rows = self.cursor.fetchall()
 
         return [dict(row) for row in rows]
+    
+    
 
     def find_by_short_code(self, short_code: str) -> Optional[dict]:
         self.cursor.execute(
@@ -124,4 +128,5 @@ class SQLiteURLRepository(URLRepository):
         return dict(row)
 
     def close(self) -> None:
-        self.connection.close()
+                self.connection.close()
+   
