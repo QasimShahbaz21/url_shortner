@@ -26,20 +26,37 @@ class URLShortenerService:
     def build_short_url(self, short_code: str) -> str:
         return f"{self.shortener_domain}/{short_code}"
     
-    def create_short_url(self, original_url: str) -> str:
+    def create_short_url(self, original_url: str, user_id: int = None) -> str:
         self.validate_url(original_url)
         existing_url = self.repo.find_by_original_url(original_url)
+        
         if existing_url:
-            return self.build_short_url(existing_url["short_code"])
+            existing_owner = existing_url.get("user_id")
+            
+            if existing_owner == user_id:
+                # Same user (or both anonymous) — return the existing short URL
+                return self.build_short_url(existing_url["short_code"])
+            
+            if user_id is not None and existing_owner is None:
+                # Logged-in user is claiming an anonymous URL — assign ownership
+                self.repo.cursor.execute(
+                    "UPDATE urls SET user_id = ? WHERE id = ?",
+                    (user_id, existing_url["id"])
+                )
+                self.repo.connection.commit()
+                return self.build_short_url(existing_url["short_code"])
+            
+            # URL exists but belongs to a DIFFERENT user — create a new entry for this user
+            # (fall through to create a new short URL record below)
         
         next_id = self.repo.get_next_id()
         short_code = self.generate_short_code(next_id)
         
-         # 5. Create timestamps
+        # Create timestamps
         created_at = datetime.now()
         expiry_date = created_at + timedelta(days=30)
         
-        # 6. Create model
+        # Create model
         url_model = UrlModel(
             id=next_id,
             original_url=original_url,
@@ -47,6 +64,7 @@ class URLShortenerService:
             created_at=created_at.isoformat(),
             clicks=0,
             expiry_date=expiry_date.isoformat(),
+            user_id=user_id
         )
         
         self.repo.save(url_model)

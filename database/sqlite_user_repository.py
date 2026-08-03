@@ -2,7 +2,7 @@ import sqlite3
 from dataclasses import asdict
 from typing import Optional
 
-from database.user_abstract import UserRepository
+from database.user_repository_base import UserRepository
 
 
 class SQLiteUserRepository(UserRepository):

@@ -3,7 +3,7 @@ from user_agents import parse
 import geoip2.database
 import geoip2.errors
 
-from database.sqlite_repository import SQLiteURLRepository
+from database.sqlite_url_repository import SQLiteURLRepository
 from database.click_event_repository import SQLiteClickEventRepository
 
 import datetime

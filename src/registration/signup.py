@@ -1,6 +1,6 @@
 import bcrypt
 from datetime import datetime
-from database.user_abstract import UserRepository
+from database.user_repository_base import UserRepository
 from src.models.user import User
 
 

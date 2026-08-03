@@ -2,7 +2,7 @@ import sqlite3
 from dataclasses import asdict
 from typing import Optional
 
-from database.click_event_abstract import ClickEventRepositoryAbstract
+from database.click_event_repository_base import ClickEventRepositoryAbstract
 
 
 class SQLiteClickEventRepository(ClickEventRepositoryAbstract):

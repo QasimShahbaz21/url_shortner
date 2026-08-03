@@ -31,6 +31,9 @@ class URLRepository(ABC):
     @abstractmethod
     def find_by_original_url(self, original_url: str) -> Optional[dict]:
         pass
+    @abstractmethod
+    def find_by_id(self, url_id: int) -> Optional[dict]:
+        pass
 
     @abstractmethod
     def close(self) -> None:

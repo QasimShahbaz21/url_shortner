@@ -1,5 +1,5 @@
 import bcrypt
-from database.user_abstract import UserRepository
+from database.user_repository_base import UserRepository
 
 
 

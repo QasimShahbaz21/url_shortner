@@ -2,7 +2,7 @@
 from dataclasses import asdict
 from pathlib import Path
 import json
-from database.repo import URLRepository
+from database.url_repository_base import URLRepository
 
 class SQLiteURLRepository(URLRepository):
     def __init__(self, file_path: str):
